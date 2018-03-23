@@ -295,5 +295,8 @@ public class UserController {
 	3).Qualifier和Autowired配合使用，指定bean的名称
 	4).Service，Controller，Repository分别标记类是Service层类，Controller层类，数据存储层的类，spring扫描注解配置时，会标记这些类要生成bean。
 	5).Component是一种泛指，标记类是组件，spring扫描注解配置时，会标记这些类要生成bean。
+
+ 6. mybatis 文档
+ http://www.mybatis.org/mybatis-3/zh/index.html
  ****************************************************************************************/
 ```
