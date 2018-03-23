@@ -298,5 +298,9 @@ public class UserController {
 
  6. mybatis 文档
  http://www.mybatis.org/mybatis-3/zh/index.html
+
+ 7. Druid 文档
+ https://github.com/alibaba/druid
+ https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter
  ****************************************************************************************/
 ```
