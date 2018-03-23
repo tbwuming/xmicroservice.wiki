@@ -233,25 +233,28 @@ public class UserServiceTest {
  http://localhost:8081/user/4 可以看到用户ID=4的信息成功的被打印出来
 
  4. jdbc:mysql://127.0.0.1:3306/xmicroservice?zeroDateTimeBehavior=convertToNull&useSSL=false
- 在JDBC连接Mysql数据库的过程中出现了如下的警告信息:
+       错误1：在JDBC连接Mysql数据库的过程中出现了如下的警告信息:
 
- WARN: Establishing SSL connection without server's identity verification is not recommended. According to MySQL 5.5.45+, 5.6.26+ and 5.7.6+ requirements SSL connection must be established by default if explicit option isn't set. For compliance with existing applications not using SSL the verifyServerCertificate property is set to 'false'. You need either to explicitly disable SSL by setting useSSL=false, or set useSSL=true and provide truststore for server certificate verification.
+	 WARN: Establishing SSL connection without server's identity verification is not recommended. According to MySQL 5.5.45+, 5.6.26+ and 5.7.6+ requirements SSL connection must be established by default if explicit option isn't set. For compliance with existing applications not using SSL the verifyServerCertificate property is set to 'false'. You need either to explicitly disable SSL by setting useSSL=false, or set useSSL=true and provide truststore for server certificate verification.
 
-是Mysql数据库的SSL连接问题，提示警告不建议使用没有带服务器身份验证的SSL连接，是在MYSQL5.5.45+, 5.6.26+ and 5.7.6+版本中才有的这个问题。解决办法在警告中已经说明了：
+	是Mysql数据库的SSL连接问题，提示警告不建议使用没有带服务器身份验证的SSL连接，是在MYSQL5.5.45+, 5.6.26+ and 5.7.6+版本中才有的这个问题。解决办法在警告中已经说明了：
 
-1）在数据库连接的url中添加useSSL=false;
-2）url中添加useSSL=true，并且提供服务器的验证证书。
+	1）在数据库连接的url中添加useSSL=false;
+	2）url中添加useSSL=true，并且提供服务器的验证证书。
 
+	错误2：java.sql.SQLException: Value '0000-00-00 00:00:00' can not be represented as java.sql.Timestamp
+	在jdbc的url加上   zeroDateTimeBehavior参数：对于值为0000-00-00   00:00:00（默认值）的纪录，根据不同的配置，会返回不同的结果：
 
-java.sql.SQLException: Value '0000-00-00 00:00:00' can not be represented as java.sql.Timestamp
-在jdbc的url加上   zeroDateTimeBehavior参数：
-对于值为0000-00-00   00:00:00（默认值）的纪录，根据不同的配置，会返回不同的结果：
-
-不配置：默认返回异常
-
-zeroDateTimeBehavior=round   0001-01-01   00:00:00.0
-
-zeroDateTimeBehavior=convertToNull   null
-
+	1）不配置：默认返回异常
+	2）zeroDateTimeBehavior=round   0001-01-01   00:00:00.0
+	3）zeroDateTimeBehavior=convertToNull   null
+ 
+ 5. 依赖注入，UserDaoImpl添加Repository，UserServiceImpl添加@Service
+ 	SpringBoot的实现方式基本都是通过注解实现的，跟Spring注解注入差不多，相关的常见注解有Autowired、Resource、Qualifier、Service、Controller、Repository、Component。
+	1).Autowired是自动注入，自动从spring的上下文找到合适的bean来注入
+	2).Resource用来指定名称注入
+	3).Qualifier和Autowired配合使用，指定bean的名称
+	4).Service，Controller，Repository分别标记类是Service层类，Controller层类，数据存储层的类，spring扫描注解配置时，会标记这些类要生成bean。
+	5).Component是一种泛指，标记类是组件，spring扫描注解配置时，会标记这些类要生成bean。
  ****************************************************************************************/
 ```
