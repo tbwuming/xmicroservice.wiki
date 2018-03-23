@@ -220,7 +220,46 @@ public class UserServiceTest {
 
 ```
 
-7. 注意
+7. controller
+``` java
+package com.xms.usercenter.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.xms.usercenter.domain.User;
+import com.xms.usercenter.service.UserService;
+
+@RestController
+@RequestMapping("/xms")
+public class UserController {
+
+	@Autowired
+	private UserService userService;
+	
+	/**
+	 * http://localhost:8081/xms/user/5
+	 */
+	@RequestMapping("/user/{id}")
+    public User findUserById(@PathVariable Long id) {
+        return userService.getUserById(id);
+    }
+	
+	/**
+	 * http://localhost:8081/xms/xxoo
+	 */
+	@RequestMapping("{name}")
+    public List<User> findUserById(@PathVariable String name) {
+        return userService.getUserByName(name);
+    }
+}
+```
+
+8. 注意
 ```
 /****************************************************************************************
  1. 启动类要加如下标识：
