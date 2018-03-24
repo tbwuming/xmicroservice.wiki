@@ -323,15 +323,18 @@ public void test1() throws Exception {
 ```
 
 4. jsonpath
+
 https://blog.csdn.net/luxideyao/article/details/77802389
 https://blog.csdn.net/qq_20641565/article/details/77162868
 
 5. rest
+
 https://blog.philipphauer.de/testing-restful-services-java-best-practices/
 http://blog.didispace.com/springbootrestfulapi/
 http://www.ruanyifeng.com/blog/2014/05/restful_api.html
 
 6. 注意事项
+
 ```
  1. @RequestMapping(value = "/{id}", method = RequestMethod.GET)
  GET 查询, HEAD 获取资源的元数据, POST 新增, PUT 修改, PATCH 部分修改, DELETE 删除, OPTIONS 获取信息，关于资源的哪些属性是客户端可以改变的, TRACE
