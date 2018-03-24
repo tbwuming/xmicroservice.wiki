@@ -1,3 +1,6 @@
+0. postman
+调试可以使用postman
+
 1. maven
 ``` 
 <dependency>
